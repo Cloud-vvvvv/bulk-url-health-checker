@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Bulk URL Health Checker output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "URL health results",
+      "description": "One row per input URL: status codes, redirect chain, response time, broken category, SSL expiry, security headers and issues.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

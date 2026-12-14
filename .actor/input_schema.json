@@ -1,0 +1,45 @@
+{
+  "title": "Bulk URL Health Checker input",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": ["urls"],
+  "properties": {
+    "urls": {
+      "title": "URLs to check",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Public http(s) URLs, one per line. Bare domains are accepted (https:// is assumed). Duplicates are removed; up to 5,000 unique URLs per run. Private/loopback addresses are refused.",
+      "prefill": ["https://example.com", "http://example.com", "https://apify.com/store"]
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "How many URLs to check in parallel (1-20).",
+      "default": 10, "minimum": 1, "maximum": 20
+    },
+    "perHostConcurrency": {
+      "title": "Per-host concurrency",
+      "type": "integer",
+      "description": "Max parallel requests to the same host (1-5), so one site in your list is never hammered.",
+      "default": 2, "minimum": 1, "maximum": 5
+    },
+    "maxRedirects": {
+      "title": "Max redirect hops",
+      "type": "integer",
+      "description": "Redirects to follow per URL (0-10). 0 reports the first response as-is.",
+      "default": 10, "minimum": 0, "maximum": 10
+    },
+    "timeoutMs": {
+      "title": "Request timeout (ms)",
+      "type": "integer",
+      "description": "Per-request timeout in milliseconds.",
+      "default": 10000, "minimum": 1000, "maximum": 30000
+    },
+    "userAgent": {
+      "title": "User-Agent (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Custom User-Agent header. Leave empty for the default checker identity."
+    }
+  }
+}
